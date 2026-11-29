@@ -127,6 +127,11 @@
   display: none;
 }
 
+.category-row .category-image {
+  height: 170px;
+  flex-shrink: 0;
+}
+
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -722,8 +727,12 @@
 
 .hero-content h1 {
   margin: 14px 0;
-  font-size: clamp(44px, 4.45vw, 64px);
+  font-size: clamp(44px, 4.1vw, 64px);
   letter-spacing: -2.6px;
+}
+
+.hero-content > .eyebrow {
+  margin-left: 2px;
 }
 
 .hero-content p {
@@ -735,7 +744,7 @@
 
 .hero-daily-card {
   position: relative;
-  flex: 0 1 540px;
+  flex: 0 1 590px;
   min-width: 340px;
   flex-direction: column;
   align-items: stretch;
