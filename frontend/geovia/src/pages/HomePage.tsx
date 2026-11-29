@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, Clock3, Flame, Globe2, Lightbulb } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import CategoryList from '../components/CategoryList'
 
@@ -8,22 +9,39 @@ const facts = [
     text: 'Lesotho jest całkowicie otoczone przez terytorium Republiki Południowej Afryki.',
     tag: 'PAŃSTWA',
     icon: Globe2,
+    source: 'Australian Department of Foreign Affairs and Trade',
+    sourceUrl: 'https://www.dfat.gov.au/geo/lesotho',
   },
   {
     title: 'Granica między dwoma dniami',
-    text: 'Między wyspami Diomedesa na Cieśninie Beringa przebiega międzynarodowa linia zmiany daty.',
+    text: 'Między wyspami Diomedesa na Cieśninie Beringa przebiega Międzynarodowa Linia Zmiany Daty. Dzieli je więc nie tylko granica, ale i kalendarz.',
     tag: 'WYSPY',
     icon: Lightbulb,
+    source: 'U.S. Geological Survey',
+    sourceUrl: 'https://www.usgs.gov/media/images/diomede-islands',
   },
   {
     title: 'Trzy stolice jednego państwa',
-    text: 'Republika Południowej Afryki ma trzy stolice: Pretorię, Kapsztad i Bloemfontein.',
+    text: 'Republika Południowej Afryki ma trzy stolice pełniące różne funkcje: Pretoria jest administracyjna, Kapsztad ustawodawcza, a Bloemfontein sądownicza.',
     tag: 'STOLICE',
     icon: BookOpen,
+    source: 'South African Government',
+    sourceUrl: 'https://www.gov.za/about-sa/south-africas-provinces',
   },
 ]
 
+function getTodayFactIndex() {
+  const today = new Date()
+  const dayOfYear = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(today.getFullYear(), 0, 1)) / 86_400_000)
+  return dayOfYear % facts.length
+}
+
 function HomePage() {
+  const [featuredFactIndex, setFeaturedFactIndex] = useState(getTodayFactIndex)
+  const featuredFact = facts[featuredFactIndex]
+  const FeaturedIcon = featuredFact.icon
+  const sideFacts = [1, 2].map((offset) => facts[(featuredFactIndex + offset) % facts.length])
+
   return (
     <main className="home-page">
       <section className="hero-section">
@@ -63,23 +81,39 @@ function HomePage() {
       </section>
 
       <section className="home-section facts-section">
-        <div className="section-heading home-section-heading">
+        <div className="section-heading home-section-heading home-facts-heading">
           <span className="eyebrow"><Lightbulb size={14}/> WIEDZA O ŚWIECIE</span>
           <h2>Ciekawostki geograficzne</h2>
-          <p>Krótkie informacje o państwach, granicach, wyspach, stolicach i niezwykłych miejscach.</p>
+          <p>Odkrywaj zaskakujące miejsca i fakty z różnych zakątków świata.</p>
         </div>
-        <div className="facts-grid">
-          {facts.map((fact) => {
+        <div className="facts-showcase">
+          <article className="fact-feature-card" aria-live="polite">
+            <div className="fact-feature-icon"><FeaturedIcon size={30}/></div>
+            <span className="fact-feature-kicker"><Lightbulb size={14}/> CIEKAWOSTKA DNIA</span>
+            <span className="eyebrow fact-category">{featuredFact.tag}</span>
+            <h3>{featuredFact.title}</h3>
+            <p>{featuredFact.text}</p>
+            <div className="fact-feature-footer">
+              <a href={featuredFact.sourceUrl} target="_blank" rel="noreferrer">Źródło: {featuredFact.source}</a>
+              <button type="button" className="fact-next-button" onClick={() => setFeaturedFactIndex((index) => (index + 1) % facts.length)}>
+                Następna <ArrowRight size={16}/>
+              </button>
+            </div>
+          </article>
+          <div className="facts-side-list">
+            {sideFacts.map((fact) => {
             const Icon = fact.icon
             return (
-              <article className="fact-card" key={fact.title}>
-                <div className="fact-card-icon"><Icon size={23}/></div>
-                <span className="eyebrow">{fact.tag}</span>
+              <article className="fact-compact-card" key={fact.title}>
+                <div className="fact-card-icon"><Icon size={21}/></div>
+                <span className="eyebrow fact-category">{fact.tag}</span>
                 <h3>{fact.title}</h3>
                 <p>{fact.text}</p>
+                <a href={fact.sourceUrl} target="_blank" rel="noreferrer">Źródło: {fact.source}</a>
               </article>
             )
           })}
+          </div>
         </div>
       </section>
 
