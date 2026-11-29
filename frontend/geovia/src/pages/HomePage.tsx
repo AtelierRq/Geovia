@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Clock3, Flame, Globe2, Lightbulb, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowRight, BookOpen, Clock3, Flame, Globe2, Lightbulb } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import CategoryList from '../components/CategoryList'
 
@@ -61,35 +61,6 @@ function HomePage() {
           Zobacz wszystkie quizy <ArrowRight size={18} />
         </Link>
       </section>
-
-      <div className="home-discovery-grid">
-      <section className="home-section content-sections">
-        <div className="section-heading home-section-heading">
-          <span className="eyebrow"><Sparkles size={14}/> ODKRYWAJ NOWOŚCI</span>
-          <h2>Nowe quizy</h2>
-          <p>Najnowsze quizy dodane do Geovii.</p>
-        </div>
-        <div className="home-empty-state">
-          <div className="home-empty-icon"><Sparkles size={23}/></div>
-          <div><strong>Nowe quizy pojawią się tutaj</strong><p>Gdy w katalogu pojawią się kolejne quizy z datą publikacji, pokażemy je w tej sekcji.</p></div>
-          <Link to="/quizzes">Przeglądaj katalog <ArrowRight size={16}/></Link>
-        </div>
-      </section>
-
-      <section className="home-section content-sections">
-        <div className="section-heading home-section-heading">
-          <span className="eyebrow"><TrendingUp size={14}/> CO GRAJĄ INNI</span>
-          <h2>Popularne quizy</h2>
-          <p>Quizy najczęściej uruchamiane przez społeczność Geovii.</p>
-        </div>
-        <div className="home-empty-state">
-          <div className="home-empty-icon"><TrendingUp size={23}/></div>
-          <div><strong>Popularność quizów już wkrótce</strong><p>Ta sekcja zacznie pokazywać najczęściej uruchamiane quizy, gdy zaczniemy zbierać statystyki rozgrywek.</p></div>
-          <Link to="/quizzes">Przeglądaj katalog <ArrowRight size={16}/></Link>
-        </div>
-      </section>
-
-      </div>
 
       <section className="home-section facts-section">
         <div className="section-heading home-section-heading">
