@@ -299,7 +299,7 @@ function ProfilePage() {
           {user.city && <p>{user.city}</p>}
           {user.bio && <p className="profile-bio-preview">{user.bio}</p>}
           <span className="profile-local-note">
-            {profileLoading ? "Synchronizowanie profilu…" : "Profil połączony z backendem"}
+            {profileLoading ? "Synchronizowanie profilu…" : ""}
           </span>
         </div>
         <Link to="/profile/edit" className="profile-edit-link">
@@ -377,7 +377,7 @@ function ProfilePage() {
           <div className="feature-icon"><MapPinned size={25} /></div>
           <div className="profile-feature-copy">
             <h3>Twoja mapa wiedzy</h3>
-            <p>Wstępne podsumowanie znajomości państw na podstawie zapisanych quizów. Każdy element (nazwa, stolica, flaga) oceniany jest osobno. Do podsumowania wykorzystywane są trzy ostatnio rozegrane quizy z każdej z trzech kategorii. Na tej mapie wyświetlane są wyłącznie państwa.</p>
+            <p>Podsumowanie znajomości państw na podstawie zapisanych quizów. Każdy element (nazwa, stolica, flaga) oceniany jest osobno. Do podsumowania wykorzystywane są trzy ostatnio rozegrane quizy z każdej z trzech kategorii. Na tej mapie wyświetlane są wyłącznie państwa.</p>
           </div>
           <div className="knowledge-map-content">
             <div className="knowledge-status-summary">
