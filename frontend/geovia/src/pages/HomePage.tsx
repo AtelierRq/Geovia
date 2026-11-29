@@ -38,11 +38,7 @@ function HomePage() {
             Rozpocznij quiz <ArrowRight size={18} />
           </Link>
         </div>
-        <div className="hero-globe"><Globe2 size={220} strokeWidth={1} /></div>
-      </section>
-
-      <section className="home-section daily-feature-section">
-        <div className="daily-feature-card">
+        <div className="daily-feature-card hero-daily-card">
           <div className="daily-feature-copy">
             <span className="eyebrow"><Flame size={14}/> WYZWANIE DNIA</span>
             <h2>Stolica w 30 sekund</h2>
@@ -50,7 +46,7 @@ function HomePage() {
             <div className="daily-feature-meta"><span><BookOpen size={15}/> 5 pytań</span><span><Clock3 size={15}/> 30 sekund</span></div>
             <Link to="/daily-challenge" className="primary-button">Podejmij wyzwanie <ArrowRight size={18}/></Link>
           </div>
-          <div className="daily-feature-art"><div className="daily-art-circle"><Globe2 size={108} strokeWidth={1}/><span>30</span></div></div>
+          <div className="daily-feature-art"><div className="daily-art-circle"><Clock3 size={82} strokeWidth={1.4}/><span>30</span></div></div>
         </div>
       </section>
 

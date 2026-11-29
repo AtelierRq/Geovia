@@ -79,25 +79,6 @@
   transform: translateY(-2px);
 }
 
-.hero-globe {
-  width: 330px;
-  height: 330px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: var(--green);
-
-  background: var(--green-light);
-
-  border-radius: 50%;
-}
-
-.hero-globe svg {
-  opacity: 0.85;
-}
-
 /* ---------- Quiz categories ---------- */
 
 .quiz-section {
@@ -349,17 +330,6 @@
     font-size: 48px;
   }
 
-  .hero-globe {
-    width: 240px;
-    height: 240px;
-
-    align-self: center;
-  }
-
-  .hero-globe svg {
-    width: 160px;
-  }
-
   .quiz-section {
     padding: 60px 24px;
   }
@@ -385,21 +355,9 @@
 /* ---------- Wide desktop screens ---------- */
 
 @media (min-width: 1400px) {
-  .hero-section {
-    min-height: 620px;
-    padding: 80px 64px;
-    gap: 80px;
-  }
-
   .hero-content {
     max-width: 680px;
     text-align: center;
-  }
-
-  .hero-globe {
-    width: 360px;
-    height: 360px;
-    flex-shrink: 0;
   }
 
   .quiz-section {
@@ -418,11 +376,6 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 38px 48px;
-}
-
-.daily-feature-section {
-  padding-top: 8px;
-  padding-bottom: 24px;
 }
 
 .daily-feature-card {
@@ -749,5 +702,152 @@
     grid-template-columns: 1fr;
     gap: 34px;
     padding: 30px 24px;
+  }
+}
+
+/* Homepage first screen: introduction and daily challenge, then quiz categories. */
+.hero-section {
+  min-height: 0;
+  padding: 48px 48px 38px;
+  align-items: stretch;
+  gap: 28px;
+}
+
+.hero-content {
+  flex: 1 1 54%;
+  max-width: 680px;
+  align-self: center;
+  text-align: left;
+}
+
+.hero-content h1 {
+  margin: 14px 0;
+  font-size: clamp(44px, 4.45vw, 64px);
+  letter-spacing: -2.6px;
+}
+
+.hero-content p {
+  max-width: 570px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.hero-daily-card {
+  position: relative;
+  flex: 0 1 540px;
+  min-width: 340px;
+  flex-direction: column;
+  align-items: stretch;
+  align-self: stretch;
+  justify-content: center;
+  padding: 28px 30px;
+}
+
+.hero-daily-card .daily-feature-copy {
+  width: 100%;
+  max-width: none;
+}
+
+.hero-daily-card .daily-feature-copy h2 {
+  max-width: min(360px, calc(100% - 90px));
+  margin: 12px 0 10px;
+  font-size: clamp(25px, 2.4vw, 32px);
+}
+
+.hero-daily-card .daily-feature-copy p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hero-daily-card .daily-feature-meta {
+  gap: 12px;
+  margin: 14px 0 18px;
+  font-size: 12px;
+}
+
+.hero-daily-card .daily-feature-art {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  flex: none;
+}
+
+.hero-daily-card .daily-art-circle {
+  width: 76px;
+  height: 76px;
+}
+
+.hero-daily-card .daily-art-circle > svg {
+  width: 42px;
+  height: 42px;
+}
+
+.hero-daily-card .daily-art-circle span {
+  right: -6px;
+  bottom: -3px;
+  width: 36px;
+  height: 36px;
+  border-width: 3px;
+  font-size: 14px;
+}
+
+.quiz-section {
+  padding: 48px 48px 56px;
+}
+
+@media (max-width: 800px) {
+  .hero-section {
+    min-height: 0;
+    padding: 38px 24px 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .hero-content {
+    max-width: 680px;
+    text-align: left;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 8vw, 54px);
+  }
+
+  .hero-daily-card {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 26px 24px;
+  }
+
+  .quiz-section {
+    padding: 42px 24px 48px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-content h1 {
+    font-size: 42px;
+    letter-spacing: -1.8px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  .hero-daily-card {
+    padding: 24px 20px;
+  }
+
+  .hero-daily-card .daily-feature-art {
+    top: 15px;
+    right: 18px;
+  }
+
+  .hero-daily-card .daily-feature-copy h2 {
+    max-width: calc(100% - 62px);
+    font-size: 26px;
   }
 }
