@@ -102,7 +102,7 @@ function TypeCapitalPage() {
     if (startedAt === null) setStartedAt(Date.now())
     setAnswer('')
     setRemainingItems((items) => [...items.slice(1), items[0]])
-    setFeedback({ type: 'info', text: `Pominięto na razie: ${current.countryName}. To państwo wróci na końcu kolejki.` })
+    setFeedback({ type: 'info', text: `Pominięto: ${current.countryName}. To państwo wróci na końcu kolejki.` })
   }
 
   function submitAnswer(event: FormEvent<HTMLFormElement>) {

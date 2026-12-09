@@ -108,7 +108,7 @@ function TypeFlagPage() {
     }
     setAnswer('')
     setRemainingItems((items) => [...items.slice(1), items[0]])
-    setFeedback({ type: 'info', text: `Pominięto na razie: ${current.countryName}. Ta flaga wróci na końcu kolejki.` })
+    setFeedback({ type: 'info', text: `Flaga pominięta. Ta flaga wróci na końcu kolejki.` })
   }
 
   function submitAnswer(event: FormEvent<HTMLFormElement>) {
