@@ -89,7 +89,7 @@ function HomePage() {
         <div className="facts-showcase">
           <article className="fact-feature-card" aria-live="polite">
             <div className="fact-feature-icon"><FeaturedIcon size={30}/></div>
-            <span className="fact-feature-kicker"><Lightbulb size={14}/> CIEKAWOSTKA DNIA</span>
+            <span className="fact-feature-kicker"><Lightbulb size={14}/> CIEKAWOSTKA</span>
             <span className="eyebrow fact-category">{featuredFact.tag}</span>
             <h3>{featuredFact.title}</h3>
             <p>{featuredFact.text}</p>
