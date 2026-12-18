@@ -26,7 +26,8 @@ public class GameAttemptController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public QuizAttemptResponse createAttempt(@RequestAttribute("accountId") UUID accountId, @Valid @RequestBody CreateGameAttemptRequest request) {
-        if (!profiles.existsByIdAndAccount_Id(request.profileId(), accountId)) throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Profile does not belong to this account");
+        if (!profiles.existsByIdAndAccount_Id(request.profileId(), accountId))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Profile does not belong to this account");
         return gameAttemptService.createAttempt(request);
     }
 }

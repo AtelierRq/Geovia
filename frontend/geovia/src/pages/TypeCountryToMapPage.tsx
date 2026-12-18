@@ -237,9 +237,6 @@ function TypeCountryToMapPage() {
                     maxZoom={20}
                     onMoveEnd={({ coordinates, zoom }) => {
                       const nextCenter = coordinates as [number, number]
-                      // Na mapie świata zawijamy środek do zakresu [-180°, 180°].
-                      // Dzięki temu kamera może przechodzić przez antymeridian bez
-                      // wyczerpania trzech renderowanych kopii świata.
                       setMapCenterState(
                         isWorldMap
                           ? [normalizeLongitude(nextCenter[0]), nextCenter[1]]

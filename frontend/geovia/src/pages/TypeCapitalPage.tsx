@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, type SubmitEvent } from 'react'
 import { ArrowLeft, CheckCircle2, Clock3, Flag, Trophy, XCircle } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { categories } from '../data/categories'
@@ -105,7 +105,7 @@ function TypeCapitalPage() {
     setFeedback({ type: 'info', text: `Pominięto: ${current.countryName}. To państwo wróci na końcu kolejki.` })
   }
 
-  function submitAnswer(event: FormEvent<HTMLFormElement>) {
+  function submitAnswer(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     if (isEnded || !current) return
     const normalized = normalizeCountryName(answer)
@@ -119,7 +119,6 @@ function TypeCapitalPage() {
       setFeedback({ type: 'success', text: `Dobrze! Stolicą państwa ${current.countryName} jest ${current.name}.` })
       setAnswer('')
       if (remainingItems.length === 1) {
-        // Let React apply the final answer before saving the completed result.
         const completedResult: Result = {
           id: crypto.randomUUID(),
           categoryId, areaId, modeId,
@@ -130,7 +129,7 @@ function TypeCapitalPage() {
         }
         persistResult(completedResult, nextAnswers)
       } else {
-        // The correctly answered country was removed from the front of the queue.
+        // Poprawnie odgadnięte państwo zostało usunięte z przodu kolejki.
       }
     } else {
       if (startedAt === null) setStartedAt(Date.now())

@@ -200,20 +200,35 @@ public class AccountService {
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8))); }
         catch (Exception e) { throw new IllegalStateException(e); }
     }
+
     private String hashPassword(String password) {
-        byte[] salt = new byte[16]; random.nextBytes(salt);
+        byte[] salt = new byte[16];
+        random.nextBytes(salt);
         PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, ITERATIONS, 256);
-        try { byte[] hash = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
-            return "pbkdf2$"+ITERATIONS+"$"+Base64.getEncoder().encodeToString(salt)+"$"+Base64.getEncoder().encodeToString(hash);
-        } catch (Exception e) { throw new IllegalStateException(e); } finally { spec.clearPassword(); }
+        try {
+            byte[] hash = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
+            return "pbkdf2$" + ITERATIONS + "$" + Base64.getEncoder().encodeToString(salt) + "$" + Base64.getEncoder().encodeToString(hash);
+        } catch (Exception e) {
+            throw new IllegalStateException(e);
+        } finally {
+            spec.clearPassword();
+        }
     }
+
     private static boolean verifyPassword(String password, String encoded) {
         try {
-            String[] pieces=encoded.split("\\$"); if(pieces.length!=4 || !pieces[0].equals("pbkdf2")) return false;
-            byte[] salt=Base64.getDecoder().decode(pieces[2]); byte[] expected=Base64.getDecoder().decode(pieces[3]);
-            PBEKeySpec spec=new PBEKeySpec(password.toCharArray(),salt,Integer.parseInt(pieces[1]),expected.length*8);
-            try { return MessageDigest.isEqual(expected,SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded()); }
-            finally { spec.clearPassword(); }
-        } catch (Exception e) { return false; }
+            String[] pieces = encoded.split("\\$");
+            if (pieces.length != 4 || !pieces[0].equals("pbkdf2")) return false;
+            byte[] salt = Base64.getDecoder().decode(pieces[2]);
+            byte[] expected = Base64.getDecoder().decode(pieces[3]);
+            PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, Integer.parseInt(pieces[1]), expected.length * 8);
+            try {
+                return MessageDigest.isEqual(expected, SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded());
+            } finally {
+                spec.clearPassword();
+            }
+        } catch (Exception e) {
+            return false;
+        }
     }
 }
